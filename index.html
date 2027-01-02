@@ -452,6 +452,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .drawingToolbar select { flex-basis: 9rem; }
 }
 </style>
+<style>
+.compareTool .drawingDetail { margin: 0; }
+.compareTool .drawingDetail > summary { border-top: 0; padding-inline: clamp(10px, 2vw, 23px); }
+.compareTool .drawingPaper img { display: block; width: 100%; max-height: 56svh; height: auto; object-fit: contain; background: white; filter: none; }
+.compareTool .drawingPaper.zoomed img { width: max(1500px, 160%); max-height: none; }
+</style>
 </head>
 <body><header><div class="wrap row"><a class="brand" href="#home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 1H20L31 12V31H1Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 7V25M10 17L20 7M13 14L24 25" fill="none" stroke="currentColor" stroke-width="3"/></svg>케이디자인랩 <span>K DESIGN LAB</span></a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴"><svg width="23" height="18" viewBox="0 0 23 18"><path stroke="currentColor" stroke-width="1.6" d="M0 3h23M0 14h23"/></svg></button><nav id="nav"><a href="#portfolio">포트폴리오</a><a href="#process">프로세스</a><a href="#archive">납품 사례</a><a href="#contact">제작 문의</a></nav></div></header>
 <main><section class="hero" id="home">
@@ -763,10 +769,12 @@ function comparePlan(host,apt=false){
  let origin=null;sc.onpointerdown=e=>{if(e.pointerType!=='mouse'||!cad.classList.contains('magnify'))return;e.preventDefault();sc.setPointerCapture(e.pointerId);origin=[e.clientX,e.clientY,sc.scrollLeft,sc.scrollTop]};
  sc.onpointermove=e=>{if(origin){sc.scrollLeft=origin[2]+origin[0]-e.clientX;sc.scrollTop=origin[3]+origin[1]-e.clientY}};sc.onlostpointercapture=()=>origin=null;
  node.querySelector('.hint').before(top,box,cad);
+ const drawings=mountDetailDrawings(top.querySelector('.dimHead'),apt?3:2,'실시설계 도면');
  function move(){v.style.setProperty('--at',slider.value+'%');slider.setAttribute('aria-valuetext','2D 평면도 '+slider.value+'%, 3D 탑뷰 '+(100-slider.value)+'%')}
  function select(n){
   box.hidden=n!==3;top.hidden=n>=3;cad.hidden=n!==4;v.dataset.show=n;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===n));
   slider.hidden=n!==0;
+  drawings.hidden=n!==1;
   top.querySelector('.dimHead span').innerHTML=['2D · 3D 탑뷰','2D 평면도','3D 탑뷰','',''][n]+' <small>mm</small>';
   node.querySelector('.hint').textContent=['선을 좌우로 움직이면 같은 치수 위에서 평면도와 3D 탑뷰가 겹쳐 보입니다.','확대를 누르면 구간별 치수와 가구 간격을 크게 볼 수 있습니다.',apt?'주방과 식탁 사이의 통로 폭을 확인하세요.':'책상 두 줄 사이의 간격은 1,600 mm입니다.','같은 설계 치수로 공간을 입체로 살펴보세요.','도면을 확대하고 끌어서 벽 두께, 문 폭, 가구 사이의 간격을 확인하세요.'][n];move()
  }
@@ -785,12 +793,12 @@ for(const [i,card] of cards.entries()){
 cards[cards.length-1].classList.add('estate');
 const constructionDrawings={"0": [["1층 치수 평면도", "media/drawings/courtyard-01.webp"], ["2층 치수 평면도", "media/drawings/courtyard-02.webp"], ["1층 천장·조명도", "media/drawings/courtyard-03.webp"], ["외부 입면도", "media/drawings/courtyard-04.webp"], ["계단·중정 단면도", "media/drawings/courtyard-05.webp"], ["중정 문턱 상세도", "media/drawings/courtyard-06.webp"]], "1": [["치수 평면도", "media/drawings/bakery-01.webp"], ["바닥 마감도", "media/drawings/bakery-02.webp"], ["천장·조명도", "media/drawings/bakery-03.webp"], ["카운터·벤치 입면도", "media/drawings/bakery-04.webp"], ["단면도", "media/drawings/bakery-05.webp"], ["카운터·벤치 상세도", "media/drawings/bakery-06.webp"]], "2": [["치수 평면도", "media/drawings/office-01.webp"], ["칸막이 계획도", "media/drawings/office-02.webp"], ["천장·조명도", "media/drawings/office-03.webp"], ["단면도", "media/drawings/office-04.webp"], ["회의실 입면도", "media/drawings/office-05.webp"], ["유리 칸막이 상세도", "media/drawings/office-06.webp"]], "3": [["치수 평면도", "media/drawings/apartment-01.webp"], ["철거·신설 벽체도", "media/drawings/apartment-02.webp"], ["천장·조명도", "media/drawings/apartment-03.webp"], ["거실·주방 입면도", "media/drawings/apartment-04.webp"], ["단면도", "media/drawings/apartment-05.webp"], ["주방 상판 상세도", "media/drawings/apartment-06.webp"]], "4": [["치수 평면도", "media/drawings/academy-01.webp"], ["칸막이 계획도", "media/drawings/academy-02.webp"], ["천장·조명도", "media/drawings/academy-03.webp"], ["책장 복도 입면도", "media/drawings/academy-04.webp"], ["단면도", "media/drawings/academy-05.webp"], ["책장 사이 좌석 상세도", "media/drawings/academy-06.webp"]], "5": [["1층 치수 평면도", "media/drawings/pilates-01.webp"], ["2층 치수 평면도", "media/drawings/pilates-02.webp"], ["1층 천장·조명도", "media/drawings/pilates-03.webp"], ["2층 천장·조명도", "media/drawings/pilates-04.webp"], ["필라테스 입면도", "media/drawings/pilates-05.webp"], ["단면도", "media/drawings/pilates-06.webp"], ["계단 상세도", "media/drawings/pilates-07.webp"]], "6": [["치수 평면도", "media/drawings/salon-01.webp"], ["바닥 마감도", "media/drawings/salon-02.webp"], ["천장·조명도", "media/drawings/salon-03.webp"], ["시술석 벽 입면도", "media/drawings/salon-04.webp"], ["단면도", "media/drawings/salon-05.webp"], ["거울·조명·수납장 상세도", "media/drawings/salon-06.webp"]], "7": [["치수 평면도", "media/drawings/restaurant-01.webp"], ["바닥 마감도", "media/drawings/restaurant-02.webp"], ["천장·조명도", "media/drawings/restaurant-03.webp"], ["전면 외관 입면도", "media/drawings/restaurant-04.webp"], ["단면도", "media/drawings/restaurant-05.webp"], ["픽업 섬·셀프바 상세도", "media/drawings/restaurant-06.webp"]], "8": [["벽체·치수 평면도", "media/drawings/stay-01.webp"], ["바닥 마감도", "media/drawings/stay-02.webp"], ["천장·조명도", "media/drawings/stay-03.webp"], ["실내 입면도", "media/drawings/stay-04.webp"], ["객실·복도 단면도", "media/drawings/stay-05.webp"], ["2인실 욕실 상세도", "media/drawings/stay-06.webp"]], "9": [["가구 배치·치수 평면도", "media/drawings/residence-114-01.webp"]], "11": [["대지 배치도", "media/drawings/estate-01.webp"], ["본채 정면 입면도", "media/drawings/estate-02.webp"], ["본채 1층 평면도", "media/drawings/estate-03.webp"], ["본채 2층 평면도", "media/drawings/estate-04.webp"], ["본채 3층 평면도", "media/drawings/estate-05.webp"]]};
 const constructionSectionNames={"9": "설계도면 보기", "11": "설계도면 보기"};
-const drawingReviewImages=null;
-function mountDetailDrawings(anchor, project) {
+const drawingMediaBase='';
+function mountDetailDrawings(anchor, project, label) {
   const sheets = constructionDrawings[project];
   if (!sheets) return;
 
-  const name = constructionSectionNames[project] ?? '실시도면 보기';
+  const name = label ?? constructionSectionNames[project] ?? '실시도면 보기';
   const detail = document.createElement('details');
   detail.className = 'drawingDetail';
   detail.innerHTML = `<summary>${name}</summary>
@@ -822,7 +830,7 @@ function mountDetailDrawings(anchor, project) {
 
   async function showSheet(index) {
     const [label, path] = sheets[index];
-    const url = drawingReviewImages?.[path] ?? path;
+    const url = drawingMediaBase + path;
     const request = ++selection;
     setZoom(false);
     image.hidden = true;
@@ -850,6 +858,7 @@ function mountDetailDrawings(anchor, project) {
     if (detail.open && !image.hasAttribute('src')) showSheet(picker.selectedIndex);
   });
   anchor.after(detail);
+  return detail;
 }
 
 function show(i){
@@ -867,7 +876,7 @@ function show(i){
  const cb=document.createElement('button');cb.className='toClip';cb.textContent='영상에서 이 공간 보기　▷';
  cb.onclick=()=>{dialog.close();window.scrollTo({top:0,behavior:'instant'});seekClip(order.indexOf(i),.08);$('#play').focus({preventScroll:true})};
  $('.body p').after(cb);
- mountDetailDrawings(cb,i);
+ if(i!==2&&i!==3)mountDetailDrawings(cb,i);
  if(!dialog.open){dialog.showModal();run()}dialog.scrollTop=0;$('.x').focus({preventScroll:true});
 }
 cards.forEach((card,i)=>card.onclick=()=>show(i));$('.x').onclick=()=>dialog.close();

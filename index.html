@@ -386,6 +386,72 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 <link rel="preload" as="image" href="media/00.webp" fetchpriority="high">
+<style>
+.drawingDetail { margin: 14px 0 18px; color: var(--ink); }
+.drawingDetail > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 50px;
+  padding: 10px 2px;
+  border-block: 1px solid var(--line);
+  list-style: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 570;
+}
+.drawingDetail > summary::-webkit-details-marker { display: none; }
+.drawingDetail > summary:hover { background: var(--soft); }
+.drawingDetail > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin: 0 6px 4px;
+  border: solid #82643e;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.drawingDetail[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+.drawingDetail > summary:focus-visible,
+.drawingDetail select:focus-visible,
+.drawingPaper:focus-visible { outline: 2px solid #b19265; outline-offset: 2px; }
+.drawingSet { padding: 12px; background: var(--soft); }
+.drawingToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.drawingToolbar select, .drawingToolbar button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+.drawingToolbar select { flex: 1 1 13rem; min-width: 0; max-width: 24rem; padding: 3px 9px; }
+.drawingToolbar button { padding: 4px 12px; white-space: nowrap; }
+.drawingToolbar button[aria-pressed=true] { background: var(--accent); }
+.drawingToolbar button:disabled { opacity: .5; cursor: default; }
+.drawingPaper {
+  overflow: auto;
+  max-height: 58svh;
+  border: 1px solid var(--line);
+  background: white;
+}
+.body .drawingPaper img { width: 100%; max-height: 56svh; height: auto; background: white; filter: none; }
+.body .drawingPaper.zoomed img { width: max(1500px, 160%); max-height: none; }
+.drawingPaper [role=status] { display: block; padding: 10px 12px; font-size: 14px; }
+@media (max-width: 450px) {
+  .drawingSet { padding: 8px; }
+  .drawingToolbar select { flex-basis: 9rem; }
+}
+</style>
 </head>
 <body><header><div class="wrap row"><a class="brand" href="#home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 1H20L31 12V31H1Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 7V25M10 17L20 7M13 14L24 25" fill="none" stroke="currentColor" stroke-width="3"/></svg>케이디자인랩 <span>K DESIGN LAB</span></a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴"><svg width="23" height="18" viewBox="0 0 23 18"><path stroke="currentColor" stroke-width="1.6" d="M0 3h23M0 14h23"/></svg></button><nav id="nav"><a href="#portfolio">포트폴리오</a><a href="#process">프로세스</a><a href="#archive">납품 사례</a><a href="#contact">제작 문의</a></nav></div></header>
 <main><section class="hero" id="home">
@@ -717,6 +783,75 @@ for(const [i,card] of cards.entries()){
  card.setAttribute('aria-label',works[i][1]+' 360도 투어 '+total+'지점과 단계별 자료 보기');
 }
 cards[cards.length-1].classList.add('estate');
+const constructionDrawings={"0": [["1층 치수 평면도", "media/drawings/courtyard-01.webp"], ["2층 치수 평면도", "media/drawings/courtyard-02.webp"], ["1층 천장·조명도", "media/drawings/courtyard-03.webp"], ["외부 입면도", "media/drawings/courtyard-04.webp"], ["계단·중정 단면도", "media/drawings/courtyard-05.webp"], ["중정 문턱 상세도", "media/drawings/courtyard-06.webp"]], "1": [["치수 평면도", "media/drawings/bakery-01.webp"], ["바닥 마감도", "media/drawings/bakery-02.webp"], ["천장·조명도", "media/drawings/bakery-03.webp"], ["카운터·벤치 입면도", "media/drawings/bakery-04.webp"], ["단면도", "media/drawings/bakery-05.webp"], ["카운터·벤치 상세도", "media/drawings/bakery-06.webp"]], "2": [["치수 평면도", "media/drawings/office-01.webp"], ["칸막이 계획도", "media/drawings/office-02.webp"], ["천장·조명도", "media/drawings/office-03.webp"], ["단면도", "media/drawings/office-04.webp"], ["회의실 입면도", "media/drawings/office-05.webp"], ["유리 칸막이 상세도", "media/drawings/office-06.webp"]], "3": [["치수 평면도", "media/drawings/apartment-01.webp"], ["철거·신설 벽체도", "media/drawings/apartment-02.webp"], ["천장·조명도", "media/drawings/apartment-03.webp"], ["거실·주방 입면도", "media/drawings/apartment-04.webp"], ["단면도", "media/drawings/apartment-05.webp"], ["주방 상판 상세도", "media/drawings/apartment-06.webp"]], "4": [["치수 평면도", "media/drawings/academy-01.webp"], ["칸막이 계획도", "media/drawings/academy-02.webp"], ["천장·조명도", "media/drawings/academy-03.webp"], ["책장 복도 입면도", "media/drawings/academy-04.webp"], ["단면도", "media/drawings/academy-05.webp"], ["책장 사이 좌석 상세도", "media/drawings/academy-06.webp"]], "5": [["1층 치수 평면도", "media/drawings/pilates-01.webp"], ["2층 치수 평면도", "media/drawings/pilates-02.webp"], ["1층 천장·조명도", "media/drawings/pilates-03.webp"], ["2층 천장·조명도", "media/drawings/pilates-04.webp"], ["필라테스 입면도", "media/drawings/pilates-05.webp"], ["단면도", "media/drawings/pilates-06.webp"], ["계단 상세도", "media/drawings/pilates-07.webp"]], "6": [["치수 평면도", "media/drawings/salon-01.webp"], ["바닥 마감도", "media/drawings/salon-02.webp"], ["천장·조명도", "media/drawings/salon-03.webp"], ["시술석 벽 입면도", "media/drawings/salon-04.webp"], ["단면도", "media/drawings/salon-05.webp"], ["거울·조명·수납장 상세도", "media/drawings/salon-06.webp"]], "7": [["치수 평면도", "media/drawings/restaurant-01.webp"], ["바닥 마감도", "media/drawings/restaurant-02.webp"], ["천장·조명도", "media/drawings/restaurant-03.webp"], ["전면 외관 입면도", "media/drawings/restaurant-04.webp"], ["단면도", "media/drawings/restaurant-05.webp"], ["픽업 섬·셀프바 상세도", "media/drawings/restaurant-06.webp"]], "8": [["벽체·치수 평면도", "media/drawings/stay-01.webp"], ["바닥 마감도", "media/drawings/stay-02.webp"], ["천장·조명도", "media/drawings/stay-03.webp"], ["실내 입면도", "media/drawings/stay-04.webp"], ["객실·복도 단면도", "media/drawings/stay-05.webp"], ["2인실 욕실 상세도", "media/drawings/stay-06.webp"]], "9": [["가구 배치·치수 평면도", "media/drawings/residence-114-01.webp"]], "11": [["대지 배치도", "media/drawings/estate-01.webp"], ["본채 정면 입면도", "media/drawings/estate-02.webp"], ["본채 1층 평면도", "media/drawings/estate-03.webp"], ["본채 2층 평면도", "media/drawings/estate-04.webp"], ["본채 3층 평면도", "media/drawings/estate-05.webp"]]};
+const constructionSectionNames={"9": "설계도면 보기", "11": "설계도면 보기"};
+const drawingReviewImages=null;
+function mountDetailDrawings(anchor, project) {
+  const sheets = constructionDrawings[project];
+  if (!sheets) return;
+
+  const name = constructionSectionNames[project] ?? '실시도면 보기';
+  const detail = document.createElement('details');
+  detail.className = 'drawingDetail';
+  detail.innerHTML = `<summary>${name}</summary>
+    <div class="drawingSet">
+      <div class="drawingToolbar">
+        <select aria-label="도면 선택"></select>
+        <button type="button" aria-pressed="false" disabled>확대</button>
+      </div>
+      <div class="drawingPaper" tabindex="0" role="region" aria-label="도면 이미지">
+        <span role="status"></span>
+        <img alt="" decoding="async" hidden>
+      </div>
+    </div>`;
+
+  const picker = detail.querySelector('select');
+  const zoom = detail.querySelector('button');
+  const paper = detail.querySelector('.drawingPaper');
+  const status = paper.querySelector('[role=status]');
+  const image = paper.querySelector('img');
+  let selection = 0;
+  sheets.forEach(([label], index) => picker.add(new Option(`${index + 1}. ${label}`, index)));
+
+  function setZoom(enlarged) {
+    paper.classList.toggle('zoomed', enlarged);
+    zoom.setAttribute('aria-pressed', String(enlarged));
+    zoom.textContent = enlarged ? '맞춰 보기' : '확대';
+    paper.scrollTo(0, 0);
+  }
+
+  async function showSheet(index) {
+    const [label, path] = sheets[index];
+    const url = drawingReviewImages?.[path] ?? path;
+    const request = ++selection;
+    setZoom(false);
+    image.hidden = true;
+    zoom.disabled = true;
+    status.hidden = false;
+    status.textContent = '도면을 불러오는 중입니다.';
+    image.src = url;
+    try {
+      await image.decode();
+      if (request !== selection || !detail.isConnected) return;
+      image.alt = label;
+      image.hidden = false;
+      status.hidden = true;
+      zoom.disabled = false;
+    } catch {
+      if (request !== selection || !detail.isConnected) return;
+      image.removeAttribute('src');
+      status.textContent = '도면을 불러오지 못했습니다. 도면 보기를 다시 열어 주세요.';
+    }
+  }
+
+  picker.onchange = () => showSheet(picker.selectedIndex);
+  zoom.onclick = () => setZoom(!paper.classList.contains('zoomed'));
+  detail.addEventListener('toggle', () => {
+    if (detail.open && !image.hasAttribute('src')) showSheet(picker.selectedIndex);
+  });
+  anchor.after(detail);
+}
+
 function show(i){
  clearRoute();
  let [cat,name,desc,a,b,...stages]=works[i];$('#detailTitle').textContent=name;$('#category').textContent=labels[cat]+'   /   '+cat;
@@ -732,6 +867,7 @@ function show(i){
  const cb=document.createElement('button');cb.className='toClip';cb.textContent='영상에서 이 공간 보기　▷';
  cb.onclick=()=>{dialog.close();window.scrollTo({top:0,behavior:'instant'});seekClip(order.indexOf(i),.08);$('#play').focus({preventScroll:true})};
  $('.body p').after(cb);
+ mountDetailDrawings(cb,i);
  if(!dialog.open){dialog.showModal();run()}dialog.scrollTop=0;$('.x').focus({preventScroll:true});
 }
 cards.forEach((card,i)=>card.onclick=()=>show(i));$('.x').onclick=()=>dialog.close();
